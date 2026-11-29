@@ -1,17 +1,11 @@
 #include <stdlib.h>
 
-typedef struct s_entry
-{
-	char	*key;
-	char	*value;
-}	t_entry;
-
-int		print_key(t_entry *tab, int size, char *key, int *started);
+int		print_key(char **tab, int size, char *key, int *started);
 void	fill_group(char *grp, char *nb, int n);
 int		ft_strcmp(char *s1, char *s2);
 int		ft_strlen(char *str);
 
-int	print_tens(t_entry *tab, int size, char *g, int *started)
+int	print_tens(char **tab, int size, char *g, int *started)
 {
 	char	key[3];
 
@@ -37,7 +31,7 @@ int	print_tens(t_entry *tab, int size, char *g, int *started)
 	return (print_key(tab, size, key, started));
 }
 
-int	print_group(t_entry *tab, int size, char *g, int *started)
+int	print_group(char **tab, int size, char *g, int *started)
 {
 	char	key[2];
 
@@ -71,7 +65,7 @@ char	*make_scale(int zeros)
 	return (s);
 }
 
-int	print_scale(t_entry *tab, int size, int left, int *started)
+int	print_scale(char **tab, int size, int left, int *started)
 {
 	char	*key;
 	int		ret;
@@ -86,7 +80,7 @@ int	print_scale(t_entry *tab, int size, int left, int *started)
 	return (ret);
 }
 
-int	print_groups(t_entry *tab, int size, char *nb, int *started)
+int	print_groups(char **tab, int size, char *nb, int *started)
 {
 	char	grp[4];
 	int		left;

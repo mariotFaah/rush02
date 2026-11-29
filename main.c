@@ -1,22 +1,16 @@
 #include <stdlib.h>
 
-typedef struct s_entry
-{
-	char	*key;
-	char	*value;
-}	t_entry;
-
 char	*read_file(char *pathname);
-t_entry	*parse_dict(char *dict, int *size);
-int		print_number(t_entry *tab, int size, char *nb);
-void	free_dict(t_entry *tab, int size);
+char	**parse_dict(char *dict, int *size);
+int		print_number(char **tab, int size, char *nb);
+void	free_dict(char **tab, int size);
 void	ft_putstr(char *str);
 int		is_number(char *s);
 
 int	run(char *path, char *nb)
 {
 	char	*dict;
-	t_entry	*tab;
+	char	**tab;
 	int		size;
 	int		ret;
 

@@ -2,12 +2,6 @@
 #include <unistd.h>
 #include <fcntl.h>
 
-typedef struct s_entry
-{
-	char	*key;
-	char	*value;
-}	t_entry;
-
 char	*get_key(char *line);
 char	*get_value(char *line);
 
@@ -82,21 +76,21 @@ char	*next_line(char *str)
 	return (str);
 }
 
-t_entry	*parse_dict(char *dict, int *size)
+char	**parse_dict(char *dict, int *size)
 {
-	t_entry	*tab;
+	char	**tab;
 	char	*line;
 	int		i;
 
-	tab = malloc((count_lines(dict) + 1) * sizeof(t_entry));
+	tab = malloc((count_lines(dict) + 1) * 2 * sizeof(char *));
 	if (tab == NULL)
 		return (NULL);
 	line = dict;
 	i = 0;
 	while (line)
 	{
-		tab[i].key = get_key(line);
-		tab[i].value = get_value(line);
+		tab[i * 2] = get_key(line);
+		tab[i * 2 + 1] = get_value(line);
 		line = next_line(line);
 		i++;
 	}

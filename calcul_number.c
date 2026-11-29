@@ -1,11 +1,5 @@
 #include <stdlib.h>
 
-typedef struct s_entry
-{
-	char	*key;
-	char	*value;
-}	t_entry;
-
 int	ft_strcmp(char *s1, char *s2);
 
 char	*get_key(char *line)
@@ -58,29 +52,29 @@ char	*get_value(char *line)
 	return (value);
 }
 
-char	*find_value(t_entry *tab, int size, char *key)
+char	*find_value(char **tab, int size, char *key)
 {
 	int	i;
 
 	i = 0;
 	while (i < size)
 	{
-		if (tab[i].key && ft_strcmp(tab[i].key, key) == 0)
-			return (tab[i].value);
+		if (tab[i * 2] && ft_strcmp(tab[i * 2], key) == 0)
+			return (tab[i * 2 + 1]);
 		i++;
 	}
 	return (NULL);
 }
 
-void	free_dict(t_entry *tab, int size)
+void	free_dict(char **tab, int size)
 {
 	int	i;
 
 	i = 0;
 	while (i < size)
 	{
-		free(tab[i].key);
-		free(tab[i].value);
+		free(tab[i * 2]);
+		free(tab[i * 2 + 1]);
 		i++;
 	}
 	free(tab);

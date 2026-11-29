@@ -1,15 +1,9 @@
-typedef struct s_entry
-{
-	char	*key;
-	char	*value;
-}	t_entry;
-
-char	*find_value(t_entry *tab, int size, char *key);
-int		print_groups(t_entry *tab, int size, char *nb, int *started);
+char	*find_value(char **tab, int size, char *key);
+int		print_groups(char **tab, int size, char *nb, int *started);
 void	ft_putstr(char *str);
 void	ft_putchar(char c);
 
-int	print_key(t_entry *tab, int size, char *key, int *started)
+int	print_key(char **tab, int size, char *key, int *started)
 {
 	char	*w;
 
@@ -23,7 +17,7 @@ int	print_key(t_entry *tab, int size, char *key, int *started)
 	return (1);
 }
 
-int	print_number(t_entry *tab, int size, char *nb)
+int	print_number(char **tab, int size, char *nb)
 {
 	int	started;
 	int	ret;
